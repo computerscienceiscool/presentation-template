@@ -23,11 +23,21 @@ change the existing template.
 5. Address a future public index or broader CSWG dashboard only after the
    smaller authoring path is understandable and useful.
 
+The first draft follows the source discussion's order: it begins with “Do you
+have slides?” See [authoring-flow.dot](authoring-flow.dot). It is only a
+starting point for team discussion, not a recommended or adopted workflow. It
+leaves the external-workshop record policy visibly open rather than choosing it
+silently.
+
 ## Current working hypotheses — not decisions
 
 - The existing `workshop-YYYY-MM-DD-template` remains the fresh-deck path; it
   is not replaced by this work.
 - A proposed authoring guide can explain both template and non-template paths.
+- The current flow offers options rather than a decision: import loose
+  materials into a dated CIWG workshop repository, or link first to an
+  existing durable canonical repository or Pages site. The team should revise,
+  replace, or reject either option after discussion.
 - Public-facing references should avoid linking directly to MCP material until
   privacy/visibility boundaries are reviewed.
 - Video should be treated as an external reference and a separate recording

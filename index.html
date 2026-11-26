@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSWG Workshop Preservation — Discussion Starter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #526078;
+      --paper: #f6f7fb;
+      --card: #ffffff;
+      --blue: #215cc7;
+      --teal: #087b74;
+      --orange: #c04c12;
+      --line: #d8dfeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 17px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      color: white;
+      background: linear-gradient(125deg, #172a55, #215cc7 60%, #087b74);
+      padding: 4.5rem max(1.25rem, calc((100vw - 1060px) / 2));
+    }
+    main { max-width: 1060px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 { max-width: 850px; margin: .2rem 0 1rem; font-size: clamp(2.2rem, 5vw, 4.3rem); }
+    h2 { margin-top: 2.8rem; font-size: 1.65rem; }
+    h3 { margin: 0 0 .45rem; font-size: 1.1rem; }
+    p { max-width: 78ch; }
+    a { color: var(--blue); }
+    .eyebrow { margin: 0; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+    .subtitle { max-width: 780px; margin: 0; font-size: 1.25rem; }
+    .notice {
+      border-left: 5px solid var(--orange);
+      background: #fff6ed;
+      padding: 1rem 1.2rem;
+      border-radius: .35rem;
+      font-weight: 650;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      padding: 1.2rem;
+      box-shadow: 0 1px 2px rgb(23 32 51 / 5%);
+    }
+    .path { display: grid; gap: .75rem; max-width: 790px; }
+    .step { display: grid; grid-template-columns: 2.25rem 1fr; gap: .9rem; align-items: start; }
+    .number {
+      display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+      color: white; background: var(--teal); border-radius: 50%; font-weight: 800;
+    }
+    .open { border-top: 4px solid var(--orange); }
+    ul { padding-left: 1.25rem; }
+    footer { color: var(--muted); font-size: .92rem; margin-top: 3rem; }
+    code { padding: .1rem .3rem; background: #e9edf5; border-radius: .25rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">CSWG · workshop preservation</p>
+    <h1>A discussion starter for workshop slides, links, and records</h1>
+    <p class="subtitle">How can CSWG make it easy to preserve workshops and find them later—without over-engineering the process or replacing the current template?</p>
+  </header>
+
+  <main>
+    <p class="notice">This page is a starting point for team discussion. It does not establish CSWG policy, select tooling, authorize publication, or replace <code>workshop-YYYY-MM-DD-template</code>.</p>
+
+    <h2>What we know</h2>
+    <div class="grid">
+      <section class="card">
+        <h3>The current template helps</h3>
+        <p>It provides a fresh-deck path: create a CIWG workshop repository, edit slides, run <code>make</code>, and optionally publish GitHub Pages.</p>
+      </section>
+      <section class="card">
+        <h3>It cannot help if it is not used</h3>
+        <p>Existing decks, external repositories, GitHub Pages sites, and videos need a low-friction preservation path too.</p>
+      </section>
+      <section class="card">
+        <h3>Discovery matters</h3>
+        <p>Finding every workshop led by one person should not require trial-and-error search through MCP material.</p>
+      </section>
+      <section class="card">
+        <h3>Privacy matters</h3>
+        <p>A public-facing workshop list should not casually expose MCP material or personal information.</p>
+      </section>
+    </div>
+
+    <h2>Starting flow to discuss</h2>
+    <div class="path">
+      <section class="card step">
+        <div class="number">1</div>
+        <div><h3>Do you have slides?</h3><p>If not, the existing workshop template is one possible starting path.</p></div>
+      </section>
+      <section class="card step">
+        <div class="number">2</div>
+        <div><h3>What form do the materials take?</h3><p>They may be loose files, an existing repository, a GitHub Pages site, links, or a mixture.</p></div>
+      </section>
+      <section class="card step">
+        <div class="number">3</div>
+        <div><h3>What should be preserved or linked?</h3><p>One discussion option is to import loose materials into a dated CIWG workshop repository. Another is to retain a durable canonical repository or Pages site and link to it.</p></div>
+      </section>
+      <section class="card step">
+        <div class="number">4</div>
+        <div><h3>Is there video?</h3><p>Video can be referenced from external hosting. Recording, editing, retention, consent, and hosting are separate questions.</p></div>
+      </section>
+      <section class="card step">
+        <div class="number">5</div>
+        <div><h3>What minimal record lets people find it later?</h3><p>Possible fields include title, date, presenter(s), canonical link, and optional Pages, notes, or video links.</p></div>
+      </section>
+    </div>
+
+    <h2>Questions for the team</h2>
+    <div class="grid">
+      <section class="card open">
+        <h3>External work</h3>
+        <p>Should every workshop have a small CIWG record repository, or can a future index link safely to a canonical external repository?</p>
+      </section>
+      <section class="card open">
+        <h3>Public information</h3>
+        <p>Which workshop metadata may be public, and what must remain out of public indexes and links?</p>
+      </section>
+      <section class="card open">
+        <h3>Minimum effort</h3>
+        <p>What is easy enough that lightning-talk presenters will actually use it?</p>
+      </section>
+      <section class="card open">
+        <h3>Video</h3>
+        <p>Should recorded material be limited to separately planned sessions rather than the weekly informal meetings?</p>
+      </section>
+    </div>
+
+    <h2>What this deliberately does not solve yet</h2>
+    <ul>
+      <li>A complete CSWG landing page, membership guide, or broader operating dashboard.</li>
+      <li>A public workshop index or a dynamic Grid-hosted site.</li>
+      <li>Automatic import, conversion, or backfill of old presentations.</li>
+      <li>Video production, editing, storage, consent, or serving infrastructure.</li>
+    </ul>
+
+    <h2>Supporting notes</h2>
+    <ul>
+      <li><a href="docs/README.md">Thinking process and open questions</a></li>
+      <li><a href="docs/current-template-review.md">Read-only current-template review</a></li>
+      <li><a href="docs/authoring-flow.dot">Graphviz flow source</a></li>
+    </ul>
+
+    <footer>Private planning artifact · prepared for discussion · 2026-11-25</footer>
+  </main>
+</body>
+</html>

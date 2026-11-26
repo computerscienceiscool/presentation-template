@@ -1,0 +1,39 @@
+// Starting-point discussion artifact derived from the November 13 workshop
+// notes. It invites team alternatives; it creates no CSWG policy and does not
+// replace workshop-YYYY-MM-DD-template.
+digraph workshop_authoring_flow {
+  graph [
+    label="Starting point for discussion: CSWG workshop authoring and preservation flow",
+    labelloc=t,
+    rankdir=TB,
+    fontname="sans-serif"
+  ];
+  node [shape=box, style="rounded", fontname="sans-serif"];
+  edge [fontname="sans-serif"];
+
+  start [label="You are preparing or preserving a workshop"];
+  slides [shape=diamond, label="Do you have slides?"];
+  fresh [label="Use workshop-YYYY-MM-DD-template\nfor a new slide deck"];
+  format [shape=diamond, label="What form do the existing materials take?"];
+  files [label="Discussion option:\nimport into a dated CIWG workshop repository\nand preserve the slides/source materials"];
+  existing [label="Discussion option:\nretain the canonical repository or Pages site\nwithout duplicate copying"];
+  video [shape=diamond, label="Is there video to reference?"];
+  external_video [label="Reference externally hosted video\n(do not store video in Git)"];
+  record [label="Prepare the minimum workshop record:\ntitle, date, presenter(s), canonical link,\noptional Pages/notes/video links"];
+  review [label="Review privacy/visibility and\ndogfood the workflow before claiming adoption"];
+  policy [shape=note, label="Open policy:\nDoes an external workshop need\na CIWG record repository, or may\na future index link to its canonical source?"];
+
+  start -> slides;
+  slides -> fresh [label="No"];
+  slides -> format [label="Yes"];
+  fresh -> video;
+  format -> files [label="Slide files / other source"];
+  format -> existing [label="Repository / Pages"];
+  files -> video;
+  existing -> policy [style=dashed, label="record/index policy pending"];
+  policy -> video [style=dashed];
+  video -> external_video [label="Yes"];
+  video -> record [label="No"];
+  external_video -> record;
+  record -> review;
+}
