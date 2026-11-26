@@ -1,3 +1,2 @@
-# Local reference clone of ciwg/workshop-YYYY-MM-DD-template.
-# It is inspected, not copied into this private planning repository.
-/current-template/
+# Keep local operating-system and editor files out of this planning repository.
+.DS_Store

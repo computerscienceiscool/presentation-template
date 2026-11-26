@@ -44,8 +44,11 @@ change the existing template.
    wait?
 5. What feedback should be collected when the workflow is dogfooded?
 
-## Local reference
+## Current-template snapshot
 
-The current template clone is intentionally ignored at
-`current-template/workshop-YYYY-MM-DD-template/`. Its review is in
+The current public-template content is retained as a tracked snapshot at
+`current-template/workshop-YYYY-MM-DD-template/`, based on source commit
+`d1cccdd` (`Quickstart add line break`, 2025-11-10). It is included so this
+private discussion repository is self-contained; it is not a replacement
+template or a request to modify the CIWG source repository. Its review is in
 [current-template-review.md](current-template-review.md).
