@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation Title</title>
+  <style>
+    /* LLM/theme settings: change these values; preserve the slide structure below. */
+    :root {
+      --background: #f8f6f1;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #176b87;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      margin: 0;
+    }
+
+    /* Each section is one slide. Copy a content slide to add another slide. */
+    .slide {
+      align-items: stretch;
+      display: grid;
+      min-height: 100vh;
+      padding: clamp(1rem, 4vw, 3rem);
+      place-items: center;
+      scroll-snap-align: start;
+    }
+
+    .card {
+      aspect-ratio: 16 / 9;
+      background: var(--panel);
+      border: 1px solid #d9e2ec;
+      border-radius: 1rem;
+      box-shadow: 0 1rem 3rem #102a431a;
+      display: grid;
+      max-height: calc(100vh - 2rem);
+      max-width: 72rem;
+      min-height: 28rem;
+      padding: clamp(1.5rem, 6vw, 5rem);
+      position: relative;
+      width: min(100%, 72rem);
+    }
+
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3.7rem); line-height: 1.05; }
+    .subtitle { color: var(--muted); font-size: clamp(1rem, 2vw, 1.6rem); margin-top: 1rem; }
+    .content { align-self: center; font-size: clamp(1.2rem, 2.4vw, 2rem); line-height: 1.45; max-width: 45rem; }
+    .footer { align-self: end; color: var(--muted); font-size: .95rem; }
+    .resources { align-self: center; display: grid; gap: 1rem; font-size: clamp(1.2rem, 2.4vw, 1.9rem); }
+    a { color: var(--accent); }
+
+    /* Visible navigation. Click the arrows or scroll/touch between slides. */
+    .nav {
+      align-items: center;
+      bottom: 1.5rem;
+      display: flex;
+      font-size: 2rem;
+      gap: 1rem;
+      position: absolute;
+      right: 1.5rem;
+    }
+    .nav a {
+      align-items: center;
+      border: 1px solid #bcccdc;
+      border-radius: 50%;
+      display: flex;
+      height: 2.5rem;
+      justify-content: center;
+      text-decoration: none;
+      width: 2.5rem;
+    }
+    .nav a:hover, .nav a:focus { background: #eaf4f8; outline: 3px solid #9fb3c833; }
+
+    @media (max-width: 42rem) {
+      html { scroll-snap-type: none; }
+      .slide { min-height: auto; padding: 1rem; }
+      .card { aspect-ratio: auto; min-height: min(34rem, calc(100vh - 2rem)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Slide 1: replace the title, presenter, date, and optional subtitle. -->
+  <section class="slide" id="title-slide" aria-labelledby="presentation-title">
+    <article class="card">
+      <div>
+        <h1 id="presentation-title">Presentation Title</h1>
+        <p class="subtitle">Presenter · Date · Optional purpose or subtitle</p>
+      </div>
+      <p class="footer">CSWG</p>
+      <nav class="nav" aria-label="Slide navigation"><a href="#content-slide" aria-label="Next slide">›</a></nav>
+    </article>
+  </section>
+
+  <!-- Slide 2: copy this whole section to add explanation, a demo, or discussion content. -->
+  <section class="slide" id="content-slide" aria-labelledby="content-title">
+    <article class="card">
+      <div class="content">
+        <h2 id="content-title">Content, demo, or discussion</h2>
+        <p class="subtitle">Replace this with the main idea, what a live demo shows, or the question you want the group to discuss.</p>
+      </div>
+      <p class="footer">Optional source, URL, or attribution</p>
+      <nav class="nav" aria-label="Slide navigation"><a href="#title-slide" aria-label="Previous slide">‹</a><a href="#thanks-slide" aria-label="Next slide">›</a></nav>
+    </article>
+  </section>
+
+  <!-- Slide 3: replace the links and closing text. Add a Resources slide separately when needed. -->
+  <section class="slide" id="thanks-slide" aria-labelledby="thanks-title">
+    <article class="card">
+      <div class="resources">
+        <h2 id="thanks-title">Thank You</h2>
+        <p>Questions, discussion, or next steps can go here.</p>
+        <p><a href="https://example.org/">Optional resource or project link</a></p>
+      </div>
+      <p class="footer">Replace or remove this content as appropriate.</p>
+      <nav class="nav" aria-label="Slide navigation"><a href="#content-slide" aria-label="Previous slide">‹</a></nav>
+    </article>
+  </section>
+</body>
+</html>
