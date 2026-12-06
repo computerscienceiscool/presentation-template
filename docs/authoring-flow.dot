@@ -1,9 +1,11 @@
-// Starting-point discussion artifact derived from the November 13 workshop
-// notes. It invites team alternatives; it creates no CSWG policy and does not
-// replace workshop-YYYY-MM-DD-template.
+// Draft flowchart for the proposed ciwg/workshop-0000-authoring/README.md.
+// The README's checklists follow this chart, so an LLM can keep the two in
+// step: change the chart first, then update the README to match.
+// Starting point for discussion only: it creates no CSWG policy and does not
+// replace workshop-YYYY-MM-DD-template, which is one path through it.
 digraph workshop_authoring_flow {
   graph [
-    label="Starting point for discussion: CSWG workshop authoring and preservation flow",
+    label="DRAFT: How to add a workshop to CSWG",
     labelloc=t,
     rankdir=TB,
     fontname="sans-serif"
@@ -11,29 +13,39 @@ digraph workshop_authoring_flow {
   node [shape=box, style="rounded", fontname="sans-serif"];
   edge [fontname="sans-serif"];
 
-  start [label="You are preparing or preserving a workshop"];
-  slides [shape=diamond, label="Do you have slides?"];
-  fresh [label="Use workshop-YYYY-MM-DD-template\nfor a new slide deck"];
-  format [shape=diamond, label="What form do the existing materials take?"];
-  files [label="Discussion option:\nimport into a dated CIWG workshop repository\nand preserve the slides/source materials"];
-  existing [label="Discussion option:\nretain the canonical repository or Pages site\nwithout duplicate copying"];
-  video [shape=diamond, label="Is there video to reference?"];
-  external_video [label="Reference externally hosted video\n(do not store video in Git)"];
-  record [label="Prepare the minimum workshop record:\ntitle, date, presenter(s), canonical link,\noptional Pages/notes/video links"];
-  review [label="Review privacy/visibility and\ndogfood the workflow before claiming adoption"];
-  policy [shape=note, label="Open policy:\nDoes an external workshop need\na CIWG record repository, or may\na future index link to its canonical source?"];
+  start [label="You are giving or saving a workshop"];
+
+  slides [shape=diamond, label="Do you already\nhave slides?"];
+  new_deck [label="A. New deck:\nuse workshop-YYYY-MM-DD-template"];
+
+  form [shape=diamond, label="What do you have?"];
+  files [label="B. Slide files (PDF, PowerPoint,\nGoogle Slides, Markdown):\nimport into a new dated ciwg repository"];
+  repo [label="C. An existing repository\nor Pages site elsewhere"];
+  repo_policy [shape=note, label="Open question:\ncopy it into ciwg,\nor only link to it?"];
+
+  pages [shape=diamond, label="Want a web page\nfor the slides?"];
+  turn_on_pages [label="D. Turn on GitHub Pages\n(main branch, root folder)"];
+
+  video [shape=diamond, label="Is there a video?"];
+  link_video [label="E. Link the video from the README\n(never commit video to Git)"];
+
+  record [label="F. Fill in the workshop record:\ntitle, date, presenter(s),\nrepository link, Pages link, video link"];
+  done [label="Done: tell the group where it is"];
 
   start -> slides;
-  slides -> fresh [label="No"];
-  slides -> format [label="Yes"];
-  fresh -> video;
-  format -> files [label="Slide files / other source"];
-  format -> existing [label="Repository / Pages"];
-  files -> video;
-  existing -> policy [style=dashed, label="record/index policy pending"];
-  policy -> video [style=dashed];
-  video -> external_video [label="Yes"];
+  slides -> new_deck [label="No"];
+  slides -> form [label="Yes"];
+  form -> files [label="Files"];
+  form -> repo [label="Repository /\nPages site"];
+  repo -> repo_policy [style=dashed];
+  repo_policy -> video [style=dashed];
+  new_deck -> pages;
+  files -> pages;
+  pages -> turn_on_pages [label="Yes"];
+  pages -> video [label="No"];
+  turn_on_pages -> video;
+  video -> link_video [label="Yes"];
   video -> record [label="No"];
-  external_video -> record;
-  record -> review;
+  link_video -> record;
+  record -> done;
 }
