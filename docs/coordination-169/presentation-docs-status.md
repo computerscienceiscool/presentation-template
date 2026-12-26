@@ -122,7 +122,9 @@ agrees that is appropriate.
 
 Temporary directories `/tmp/jj169c-workslides.ds4AR2` and
 `/tmp/jj169c-dtmap-plan`, plus `/tmp/jj169c-dtmap`, were created for the
-checks and were removed after the report was finalized. No commit or push has
-been made. The next step is coordinator review of these factual instructions
-and the remaining adoption/publication questions; the active guide and
-flowchart remain in place.
+checks and were removed after the report was finalized. Documentation commit
+`89ce07c` (`Document presentation workflow verification`) was pushed to
+`origin` on `main` (`computerscienceiscool/presentation-template`). The next
+step is coordinator review of these factual instructions and the remaining
+adoption/publication questions; the active guide and flowchart remain in
+place.
