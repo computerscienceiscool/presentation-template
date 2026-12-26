@@ -1,9 +1,9 @@
 # How to add a workshop to CSWG
 
-> **DRAFT for discussion.** This is the proposed README for
-> `ciwg/workshop-0000-authoring`, which does not exist yet. Nothing here is
-> CSWG policy until the group has tried it and agreed. The existing workshop
-> template is not replaced; it is path A below.
+> **DRAFT for discussion.** This authoring guide is maintained in the
+> `presentation-template` repository. Nothing here is CSWG policy until the
+> group has tried it and agreed. The existing workshop template is not
+> replaced; it is path A below.
 
 This page is the one place to start when you give a workshop or want an old
 one saved where people can find it. Follow the flowchart, then do the
@@ -33,9 +33,9 @@ In words:
 
 ## A. New deck: use the template
 
-- [ ] Open
-      [workshop-YYYY-MM-DD-template](https://github.com/ciwg/workshop-YYYY-MM-DD-template/)
-      and click **Use this template**.
+- [ ] Start with the tracked
+      [workshop template instructions](../current-template/workshop-YYYY-MM-DD-template/README.md).
+      They link to the public template and explain how to create a deck from it.
 - [ ] Set **Owner** to `ciwg`.
 - [ ] Name it `workshop-YYYY-MM-DD-short-title`: the date you present,
       lowercase, a few words, no presenter name.

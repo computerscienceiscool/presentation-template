@@ -1,0 +1,66 @@
+// SEPARATE DRAFT FOR DISCUSSION: a possible Workslides-oriented workflow.
+// It does not replace docs/authoring-flow.dot, the authoring guide, or the
+// existing workshop template, and it creates no CSWG policy. Labels reflect
+// local checks against Workslides 084949f and dtmap b62185b; hosting,
+// submission, and publication are still separate team decisions.
+digraph workshop_authoring_flow_workslides {
+  graph [
+    label="SEPARATE DRAFT FOR DISCUSSION: Workslides-oriented presentation workflow",
+    labelloc=t,
+    rankdir=TB,
+    fontname="sans-serif"
+  ];
+  node [shape=box, style="rounded", fontname="sans-serif"];
+  edge [fontname="sans-serif"];
+
+  start [label="You are giving or saving a presentation"];
+
+  material [shape=diamond, label="Do you already have\npresentation material?"];
+  new_repo [label="A. Create a dated CSWG presentation repository\n(in the CIWG organization):\nREADME.md and images/\n\nLocal naming is a CSWG choice,\nnot a Datatracker name."];
+  workslides [label="B. Optional separate Workslides path:\nauthor/present a local Remark Markdown deck\n(not the active workflow)"];
+  artifacts [label="C. Workslides can generate selected\naudience HTML, audience PDF, notes PDF,\nand presentation.json beside the source"];
+  metadata [shape=diamond, label="Has a person reviewed\nthe metadata and summary?"];
+  review_metadata [label="D. Review/edit metadata, then record\nhuman approval only when warranted\n(no approval is inferred)"];
+
+  form [shape=diamond, label="What do you have?"];
+  files [label="E. Slide files (PDF, PowerPoint,\nGoogle Slides, Markdown):\nput source or archival copy in a dated\nCSWG presentation repository"];
+  existing [label="F. Existing repository\nor Pages site elsewhere"];
+  existing_policy [shape=note, label="Open question:\ncopy into the CIWG organization,\nor retain a stable external link?"];
+
+  public_page [shape=diamond, label="Want a public\naudience page?"];
+  publish [label="G. If an export and publishing workflow is approved,\npublish an audience page\n(e.g., GitHub Pages)"];
+
+  video [shape=diamond, label="Is there a video?"];
+  link_video [label="H. Link the externally hosted video\nfrom the README\n(never commit video to Git)"];
+
+  archive [shape=diamond, label="Need a Datatracker\nsubmission plan?"];
+  archive_pdf [label="I. Separate dtmap maps reviewed metadata\nand an explicitly selected artifact to\nan offline plan. Upload makes a pending\nproposal; publication is separate."];
+
+  record [label="J. Fill in the presentation record:\ntitle, date, presenter(s), repository link,\npublic-page link, video link, archive identifier"];
+  done [label="Done: tell the group where it is"];
+
+  start -> material;
+  material -> new_repo [label="No"];
+  new_repo -> workslides;
+  workslides -> artifacts;
+  artifacts -> metadata;
+  metadata -> review_metadata [label="No"];
+  review_metadata -> metadata;
+  metadata -> public_page [label="Yes"];
+  material -> form [label="Yes"];
+  form -> files [label="Files"];
+  form -> existing [label="Repository /\nPages site"];
+  files -> public_page;
+  existing -> existing_policy [style=dashed];
+  existing_policy -> public_page [style=dashed];
+  public_page -> publish [label="Yes"];
+  public_page -> video [label="No"];
+  publish -> video;
+  video -> link_video [label="Yes"];
+  video -> archive [label="No"];
+  link_video -> archive;
+  archive -> archive_pdf [label="Yes"];
+  archive -> record [label="No"];
+  archive_pdf -> record;
+  record -> done;
+}
