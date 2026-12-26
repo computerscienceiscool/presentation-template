@@ -29,12 +29,12 @@ not adopt a CSWG workflow or select a publication policy.
   [`../../current-template/workshop-YYYY-MM-DD-template/`](../../current-template/workshop-YYYY-MM-DD-template/).
   It uses Remark.js and Go, with instructions to create a repository from the
   public template and to run `make` locally.
-- The snapshot's `README.md` correctly identifies root-level `README.md` as
-  the slide source and `make` as the local command. Its `USAGE.md` is stale:
-  it still refers to `slides/slides.md` and a `slides/` directory, neither of
-  which exists in the snapshot. The snapshot is retained as source evidence,
-  so that file has not been silently rewritten; the authoring guide links to
-  its current `README.md` instructions instead.
+- The template's `README.md` correctly identifies root-level `README.md` as
+  the slide source and `make` as the local command. On 2026-12-26, this
+  repository corrected the tracked `USAGE.md` to use those same paths and
+  changed its stale historical fetch entry to `fetch(\`README.md\`)`. The
+  original mismatch remains documented in `current-template-review.md`; this
+  local correction does not claim an external-source update.
 - [`../authoring-flow-workslides-draft.dot`](../authoring-flow-workslides-draft.dot)
   is a separate discussion draft. It does not supersede the guide, active
   flowchart, or template.
@@ -58,6 +58,7 @@ summary command was run.
 | Source checkout / revision | Working directory | Exact command | Observed result | Limitation |
 | --- | --- | --- | --- | --- |
 | presentation-template / `03e500d` | `current-template/workshop-YYYY-MM-DD-template` | `go test ./...` | Exit 0: `? slides [no test files]`. | Compiles/tests the preserved template only; it does not correct stale `USAGE.md`. |
+| presentation-template / current local worktree | `current-template/workshop-YYYY-MM-DD-template` | `go test ./...` after editing `USAGE.md` | Exit 0: `? slides [no test files]`; active instructions now name root `README.md`, root `make`, and Pages from `main`/root. | Confirms the local generator still compiles; it does not prove an external template repository was updated. |
 | presentation-template / `03e500d` | repository root | `dot -Tsvg docs/authoring-flow.dot -o /tmp/authoring-flow.svg` | Exit 0. | Syntax/render check only; no visual acceptance claim. |
 | Workslides / `084949f` | presentation-template root | `make -C /home/jj/lab/cswg/workslides export DECK=/tmp/jj169c-workslides.ds4AR2/README.md` | Exit 0; wrote `index.html`, `presentation.pdf`, `presentation-notes.pdf`, and `presentation.json`; reported `artifact validation passed`. | Fictional fixture only; no repository source changed. |
 | Workslides / `084949f` | Workslides root | `go run . metadata --review /tmp/jj169c-workslides.ds4AR2/README.md` | Exit 0; title and three artifact keys reported; summary status was `generated-outline-needs-human-review`. | No human approval was asserted or recorded. |
@@ -108,8 +109,8 @@ agrees that is appropriate.
    presentations local until a public workflow is agreed?
 4. What archival destination assigns the identifier and revision described in
    the draft?
-5. Should the upstream template correct `USAGE.md`, or should this repository
-   continue to preserve that snapshot discrepancy as part of its review?
+5. Should the external template repository receive the same `USAGE.md`
+   correction, if its maintainers want to keep it aligned?
 
 ## Evidence, changes, and handoff
 

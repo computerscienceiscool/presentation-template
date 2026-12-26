@@ -1,4 +1,4 @@
-# Current template — read-only review
+# Current template — review and local instruction correction
 
 **Reference:** local clone of
 [`ciwg/workshop-YYYY-MM-DD-template`](https://github.com/ciwg/workshop-YYYY-MM-DD-template)
@@ -16,15 +16,19 @@ The reference contains root-level `README.md`, `USAGE.md`, `Makefile`,
 `main.go`, `index.thtml`, and generated `index.html`. Its Makefile currently
 exposes an `all` target.
 
-## Verified documentation inconsistency
+## Documentation inconsistency corrected locally
 
-`USAGE.md` instead instructs the reader to edit `slides/slides.md`, run `make`
-inside `slides`, and publish GitHub Pages from that folder. The current
+The original `USAGE.md` instructed the reader to edit `slides/slides.md`, run
+`make` inside `slides`, and publish GitHub Pages from that folder. The current
 reference clone has no `slides/` directory; the same document records that
 slide files were moved to the repository root.
 
-This inconsistency should be reconciled in a proposal and reviewed before any
-template change is made.
+On 2026-12-26, this tracked repository corrected the active `USAGE.md`
+instructions to use root-level `README.md`, run `make` from the repository
+root, and publish Pages from the `main` branch/root. Its historical TODO entry
+now also names `fetch(\`README.md\`)`. The generator already used those paths;
+`go test ./...` passed after the documentation correction. This local change
+does not establish that the external source repository has been updated.
 
 ## Not provided by the current template
 
